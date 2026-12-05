@@ -8,6 +8,7 @@ on:
       - 'src/**'
       - 'styles/**'
       - 'tests/**'
+      - 'scripts/**'
       - '*.gradle'
       - 'gradle.properties'
       - '.github/workflows/android.yml'
@@ -43,7 +44,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test browser app
-        run: node --test tests/workout.test.cjs
+        run: node --test tests/player.test.cjs
       - name: Build and lint
         run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - name: Verify bundled content and APK signature
@@ -51,6 +52,9 @@ jobs:
           set -euo pipefail
           for file in index.html styles/*.css src/*.js; do
             unzip -p app/build/outputs/apk/debug/app-debug.apk "assets/$file" | cmp "$file" -
+          done
+          for file in app/build/downloadedVideos/videos/*.mp4; do
+            unzip -p app/build/outputs/apk/debug/app-debug.apk "assets/videos/$(basename "$file")" | cmp "$file" -
           done
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk Dumbbell-OS-debug.apk

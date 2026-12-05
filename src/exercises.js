@@ -1,30 +1,7 @@
 'use strict';
-
-// Each pose: head, shoulders, elbows, wrists, hips, knees and ankles. Side-view landmarks use mild offset to distinguish limbs.
-const p=(s)=>s.trim().split(' ').map(x=>x.split(',').map(Number));
-const stand=p('157,43 151,68 161,69 146,108 165,108 145,145 166,145 147,140 159,140 148,188 160,188 148,238 160,238');
-const squat=p('178,83 166,108 176,109 162,146 182,147 158,182 183,183 118,180 130,181 171,188 181,189 148,238 160,238');
-const hinge=p('205,105 181,123 192,125 180,162 193,163 178,201 192,202 112,153 124,155 149,192 160,193 148,238 160,238');
-const rowlow=p('205,105 181,123 192,125 179,162 191,164 178,199 190,201 112,153 124,155 149,192 160,193 148,238 160,238');
-const rowhigh=p('205,105 181,123 192,125 143,128 155,130 159,164 171,166 112,153 124,155 149,192 160,193 148,238 160,238');
-const front=p('150,43 122,70 178,70 114,109 186,109 113,147 187,147 133,143 167,143 126,188 174,188 121,238 179,238');
-const marchL=p('150,43 122,70 178,70 114,109 186,109 113,147 187,147 133,143 167,143 109,149 174,188 121,191 179,238');
-const marchR=p('150,43 122,70 178,70 114,109 186,109 113,147 187,147 133,143 167,143 126,188 191,149 121,238 179,191');
-const lungeup=p('155,43 150,68 160,69 144,109 164,109 143,145 165,145 146,142 158,142 184,189 107,187 212,238 87,235');
-const lungedown=p('155,83 150,108 160,109 144,147 164,147 143,183 165,183 146,181 158,181 211,190 103,225 212,238 87,235');
-const presslow=p('59,222 85,220 96,216 88,238 109,234 88,203 109,199 155,226 166,222 205,174 216,172 229,238 243,238');
-const presshigh=p('59,222 85,220 96,216 85,181 96,177 85,143 96,139 155,226 166,222 205,174 216,172 229,238 243,238');
-const curl=p('150,43 122,70 178,70 114,109 186,109 123,75 177,75 133,143 167,143 126,188 174,188 121,238 179,238');
-const arms=p('150,43 122,70 178,70 91,97 209,97 70,115 230,115 133,143 167,143 126,188 174,188 121,238 179,238');
-const exercises={
-squat:{name:'Dumbbell squat',cat:'Legs',muscle:'Quads · glutes',dose:'6–10 reps · 1 or 2 weights',cue:'Hold weights beside you. Bend hips and knees together, keep heels down and knees following your toes. Stand tall.',easy:'Load: bodyweight or one 5 kg dumbbell first; try two 5 kg weights, then one or two 7.5 kg weights only if comfortable. Keep the weight close and use a stable stance.',poses:[stand,squat],hit:['thigh','glute'],weights:true},
-press:{name:'Dumbbell floor press',cat:'Chest',muscle:'Chest · triceps',dose:'6–10 reps · 2 weights if manageable',cue:'Lie on your back, knees bent. Keep elbows about 30–45° from your sides. Lower upper arms gently to the floor and press upward.',easy:'Load: start with two 5 kg weights only if you can control them safely. Use wall push-ups or lighter household objects if needed. Try 7.5 kg only after repeated comfortable sessions at 5 kg; never drop the weights.',poses:[presslow,presshigh],hit:['chest','arm'],weights:true,floor:true},
-row:{name:'Bent-over dumbbell row',cat:'Back',muscle:'Upper back · lats',dose:'6–10 reps · 1 or 2 weights',cue:'Hinge at the hips, keep a neutral back and soft knees. Pull elbows toward your ribs, then lower slowly.',easy:'Load: begin with 5 kg, one hand at a time if needed; brace your free hand on your thigh and alternate sides. Progress to 7.5 kg only with a steady torso and controlled reps.',poses:[rowlow,rowhigh],hit:['back'],weights:true},
-march:{name:'Farmer march',cat:'Core',muscle:'Core · grip',dose:'6–10 lifts each side, or fewer',cue:'Hold weights at your sides. Lift one knee at a time without leaning or rushing. Keep your shoulders relaxed.',easy:'Load: bodyweight or two 5 kg weights first. Try 7.5 kg only when your balance, grip and posture remain steady.',poses:[front,marchL,front,marchR,front],hit:['core','arm'],weights:true},
-rdl:{name:'Romanian deadlift',cat:'Legs',muscle:'Hamstrings · glutes',dose:'6–10 reps · 1 or 2 weights',cue:'With slightly bent knees, push hips backward. Keep weights close to your legs and back neutral. Stop when you feel a gentle hamstring stretch.',easy:'Load: practice the hip hinge without weights, then use 5 kg. Progress to 7.5 kg only when you can keep a neutral back and controlled movement.',poses:[stand,hinge],hit:['thigh','glute'],weights:true},
-lunge:{name:'Reverse lunge',cat:'Legs',muscle:'Quads · glutes',dose:'3–5 reps each side · bodyweight first',cue:'Step backward, bend both knees within a comfortable range, then push through the front foot to return. Alternate sides.',easy:'Easier: shallow reverse lunges or stationary split squats. Add 5 kg only once stable; consider 7.5 kg much later if the lighter load is comfortable.',poses:[stand,lungeup,lungedown,lungeup,stand],hit:['thigh','glute'],weights:false},
-curl:{name:'Dumbbell curl',cat:'Arms',muscle:'Biceps',dose:'6–10 reps · 1 or 2 weights',cue:'Keep elbows beside your ribs, wrists neutral and body still. Curl slowly and lower with control.',easy:'Load: start with 5 kg or lighter household objects. Alternate arms if helpful. Do not move to 7.5 kg until 5 kg curls are consistently controlled without swinging.',poses:[front,curl],hit:['arm'],weights:true},
-walk:{name:'Walk or march in place',cat:'Cardio',muscle:'Light cardio · legs',dose:'Comfortable pace · no weights',cue:'Walk indoors or outside, or march in place. Swing arms gently. On brisk days you should still be able to talk.',easy:'Slow down whenever needed.',poses:[front,marchL,front,marchR,front],hit:['thigh'],weights:false},
-warm:{name:'Warm up',cat:'Mobility',muscle:'Whole body',dose:'2 min · no weights',cue:'Start with easy marching, then add shoulder circles and a few gentle bodyweight squats or hip hinges.',easy:'Stay within a comfortable range of motion.',poses:[front,arms,front,marchL,front,marchR,front],hit:[],weights:false},
-cool:{name:'Cool down / mobility',cat:'Mobility',muscle:'Whole body',dose:'Gentle movement · no weights',cue:'Walk slowly, relax your shoulders and take comfortable breaths. Add gentle stretches without bouncing.',easy:'No need to force a stretch.',poses:[front,arms,front],hit:[],weights:false}
-};
+const exercises=[
+ {name:'Goblet squat',muscles:'Quads · Glutes',load:'1 × 7.5 kg',file:'dumbbell-goblet-squat-202e4f.mp4',cues:['Weight close to chest','Heels down','Stand tall']},
+ {name:'Single-arm dumbbell row',muscles:'Back · Biceps',load:'1 × 7.5 kg',file:'single-arm-dumbbell-row-legs-apart.mp4',cues:['Hinge at hips','Pull elbow toward hip','Switch sides']},
+ {name:'Hammer curl',muscles:'Biceps · Forearms',load:'2 × 7.5 kg',file:'hammer-curls.mp4',cues:['Palms face inward','Elbows still','Lower slowly']},
+ {name:'Lateral raise',muscles:'Side shoulders',load:'2 × 7.5 kg*',file:'dumbbell-lateral-raise-27a4de.mp4',cues:['Soft elbows','Lift to shoulder height','No swinging']}
+];

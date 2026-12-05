@@ -1,199 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101411">
-<title>Dumbbell OS — 15 minutes</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111511">
+<title>Dumbbell OS</title>
 <link rel="stylesheet" href="styles/app.css">
-<script defer src="src/state.js">
-</script>
-<script defer src="src/exercises.js">
-</script>
-<script defer src="src/weekly-plan.js">
-</script>
-<script defer src="src/storage.js">
-</script>
-<script defer src="src/screens.js">
-</script>
-<script defer src="src/workout-engine.js">
-</script>
-<script defer src="src/animations.js">
-</script>
-<script defer src="src/main.js">
-</script>
+<script defer src="src/exercises.js"></script>
+<script defer src="src/player.js"></script>
+<script defer src="src/main.js"></script>
 </head>
-<body>
-<main>
-<header>
-<div>
-<div class="eyebrow">Your home training studio</div>
-<h1>DUMBBELL<span>OS.</span>
-</h1>
+<body><main>
+<header><h1>DUMBBELL<span>OS.</span></h1><span class="equipment">2 × 7.5 kg</span></header>
+<div class="stage" id="stage">
+<video id="demo" autoplay muted loop playsinline preload="auto" aria-label="Exercise video demonstration"></video>
+<span class="live" id="indicator">DEMO · LOOP</span>
+<div class="overlay" id="overlay" aria-live="polite"><strong id="message">Loading video…</strong><button id="retry" hidden>Retry / play</button><a id="source" target="_blank" rel="noopener" hidden>Open original video</a></div>
 </div>
-<span class="tag">5 / 7.5 kg</span>
-</header>
-<section class="hero">
-<div class="eyebrow">Your beginner plan</div>
-<h2>Small sessions.<br>Stronger you.</h2>
-<p>Build muscle • Support fat loss • No gym required</p>
-<div class="stats">
-<div>
-<b>15 min</b>daily</div>
-<div>
-<b>3 days</b>strength / week</div>
-<div>
-<b>2 rounds</b>per session</div>
-</div>
-</section>
-<section class="panel" aria-label="Equipment guide">
-<div class="sectionhead">
-<h2>Your dumbbells</h2>
-<span class="muted">Weight per hand</span>
-</div>
-<div class="pillrow">
-<span class="tag">2 × 5 kg</span>
-<span class="tag">2 × 7.5 kg</span>
-</div>
-<p class="cue">Start with 5 kg for weighted movements, or bodyweight if needed. Try 7.5 kg on squats, rows and deadlifts only after the lighter weight feels controlled. Choose the load for each exercise; you do not need to use both pairs in one session.</p>
-<p class="hint">7.5 kg is a 50% increase over 5 kg. Try fewer reps first, and switch back if you cannot keep good form or leave 2–3 reps in reserve.</p>
-</section>
-<nav aria-label="App navigation">
-<button data-tab="plan" class="active">Week</button>
-<button data-tab="library">Exercises</button>
-<button data-tab="history">Progress</button>
-</nav>
-<section id="plan">
-<div class="panel">
-<div class="sectionhead">
-<h2>This week</h2>
-<span id="weekdate" class="muted">
-</span>
-</div>
-<div id="week" class="week">
-</div>
-<div class="progress">
-<i id="weekbar">
-</i>
-</div>
-<div id="weekstatus" class="muted">
-</div>
-</div>
-<div class="panel" id="daypanel">
-<div class="eyebrow" id="daylabel">
-</div>
-<h2 id="daytitle">
-</h2>
-<p id="daydesc" class="cue">
-</p>
-<div id="daylist">
-</div>
-<div id="structure" class="callout">
-</div>
-<button class="primary" id="start">Start 15-minute session</button>
-<p class="notice">You can stop a set early and rest. Form matters more than speed.</p>
-</div>
-</section>
-<section id="library" class="hidden">
-<div class="panel">
-<div class="sectionhead">
-<h2>Exercise library</h2>
-<span class="muted">Tap to explore</span>
-</div>
-<div class="pillrow" id="filters">
-</div>
-<div id="liblist">
-</div>
-</div>
-<div class="panel" id="libdetail">
-<div class="eyebrow" id="libcategory">
-</div>
-<h3 id="libname">
-</h3>
-<div class="stage">
-<span class="muscle" id="libmuscle">
-</span>
-<svg id="libsvg" viewBox="0 0 300 260" role="img" aria-label="Schematic movement guide">
-</svg>
-<button class="demo" id="libdemo">▶ Play demo</button>
-</div>
-<div class="tag" id="libdose" style="display:inline-block">
-</div>
-<p class="cue" id="libcue">
-</p>
-<p class="hint" id="libeasy">
-</p>
-</div>
-</section>
-<section id="history" class="hidden">
-<div class="panel">
-<h2>Your progress</h2>
-<div class="hero" style="margin-top:12px">
-<div class="eyebrow">Logged sessions</div>
-<h2 id="total">0</h2>
-<div id="minutes">
-</div>
-</div>
-<p class="cue">Focus on consistency first. Increase reps before weight. When 5 kg feels comfortable for all sets with 2–3 reps in reserve over several sessions, test 7.5 kg on suitable movements for fewer reps.</p>
-<div id="logs">
-</div>
-<p class="notice" id="storageNotice">History is saved on this browser only.</p>
-<button id="clear" class="textbtn danger">Clear history</button>
-</div>
-</section>
-<section id="session" class="hidden">
-<div class="panel">
-<div class="sectionhead">
-<div>
-<div class="eyebrow" id="sessiontitle">
-</div>
-<h2 id="sessionname">
-</h2>
-</div>
-<button class="textbtn" id="exit">End session</button>
-</div>
-<div class="phase" id="phase">
-</div>
-<div class="timer" id="timer" aria-live="off">02:00</div>
-<div class="progress">
-<i id="sessionbar">
-</i>
-</div>
-<div class="timerline">
-<span id="elapsed">
-</span>
-<span id="step">
-</span>
-</div>
-<div class="stage">
-<span class="muscle" id="smuscle">
-</span>
-<svg id="sessionsvg" viewBox="0 0 300 260" role="img" aria-label="Schematic exercise demonstration">
-</svg>
-<button id="sdemo" class="demo">▶ Play demo</button>
-</div>
-<div id="sdose" class="tag" style="display:inline-block">
-</div>
-<p class="cue" id="scue">
-</p>
-<p class="hint" id="seasy">
-</p>
-<div class="actions" style="margin-top:15px">
-<button id="pause" class="primary">Pause</button>
-<button id="next">Skip interval ›</button>
-</div>
-<button id="early" class="primary hidden">Finish reps · rest now</button>
-<p class="notice" id="nextup">
-</p>
-</div>
-</section>
-<div id="status" class="status" aria-live="polite">
-</div>
-<footer class="panel">
-<h2>Train safely</h2>
-<p class="cue">Start with 6–10 smooth reps using a manageable load, leaving 2–3 more in reserve. When trying 7.5 kg, start with fewer reps (e.g. 4–6) and never force the increase. Use one dumbbell or no weight if two are too heavy. For unilateral movements alternate sides evenly. Breathe normally and stop for sharp pain, dizziness or unusual shortness of breath.</p>
-<p class="hint">Illustrations are simplified movement cues, not professional form assessments. This is a starter plan for generally healthy adults. If you have an injury or a relevant medical condition, ask a qualified clinician or trainer before starting.</p>
-</footer>
+<div class="toolbar"><div><button id="play" aria-label="Pause or play demonstration">Ⅱ Pause</button> <button id="speed" aria-pressed="false">0.5× Slow</button> <button id="full" aria-label="Fullscreen demonstration">⛶</button></div><a class="credit" href="https://ymove.app/free-exercise-videos" target="_blank" rel="noopener">Exercise video by Your Move</a></div>
+<div class="detail"><div><h2 id="name">Goblet squat</h2><p class="target" id="muscles">Quads · Glutes</p></div><span class="load" id="load">1 × 7.5 kg</span></div>
+<div class="cues" id="cues"></div>
+<div class="section"><h3>Exercises</h3><span>Choose a movement</span></div><div class="list" id="list"></div>
+<p class="note">Use only a load you can control. Skip movements that are too heavy at 7.5 kg.</p>
 </main>
-</body>
-</html>
+</body></html>

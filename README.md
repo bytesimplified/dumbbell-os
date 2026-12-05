@@ -1,51 +1,28 @@
 # Dumbbell OS
 
-A lightweight, mobile-friendly home workout app built with vanilla HTML, CSS, JavaScript and SVG. No JavaScript framework, accounts, or external assets. Android uses AndroidX WebKit for local asset loading.
+Exercise-only video guide for two 7.5 kg dumbbells. Four studio-recorded demonstrations, autoplay, loop, half-speed and fullscreen. Minimal cues.
 
-## Features
+## Run
 
-- 15-minute beginner sessions, with three full-body strength days per week and active recovery.
-- Animated exercise guides, muscle highlights and form cues.
-- Support for two 5 kg and two 7.5 kg dumbbells, with bodyweight alternatives.
-- Guided intervals, rest timers, pause and skip controls.
-- Browser-local workout history.
+Open index.html in a browser with internet for streaming. Android bundles the four videos at build time for offline playback; no internet permission is needed.
 
-## Run locally
+## Android
 
-Open `index.html` in a modern browser. Keep styles/ and src/ alongside index.html; the complete repository works offline. For reliable browser storage use a local HTTP server (e.g. python3 -m http.server 8000). Browser-local storage availability depends on browser settings.
+[APK builds](https://github.com/bytesimplified/dumbbell-os/actions/workflows/android.yml): download the successful run's Dumbbell-OS-Android artifact and extract the APK. Requires Android 7.0+. Debug signing keys can vary between builds.
 
-## Host with GitHub Pages
+Local build: JDK 17, Gradle 8.9, Android SDK 35/build-tools 35.0.0, Bash, curl and Git. Run `gradle :app:assembleDebug`. The first build needs network to download dependencies and videos. The APK itself works offline.
 
-In repository Settings → Pages, choose Deploy from a branch, then `main` and `/ (root)`, and save. When deployment succeeds, the expected URL is https://bytesimplified.github.io/dumbbell-os/.
+## Source
 
-## Training note
+- index.html — markup
+- styles/app.css — layout
+- src/exercises.js — catalogue
+- src/player.js — playback and fallback
+- src/main.js — list and controls
+- scripts/fetch-videos.sh — pinned, Git-blob-verified video downloads
+- app/ — Android shell with local MP4 range support
+- tests/player.test.cjs — frontend smoke tests
 
-Start with a manageable load and good form. The 7.5 kg pair is a 50% increase over 5 kg; use it only when ready and choose fewer reps at first. The animations are schematic cues, not professional form assessments.
+## Video credits
 
-## Android app
-
-The native Java Android shell bundles the same offline workout content, using a local WebView and app-local history. Android 7.0 (API 24) or newer; no internet permission. Package: `com.bytesimplified.dumbbellos`.
-
-### Install a test APK
-
-Open [Android APK builds](https://github.com/bytesimplified/dumbbell-os/actions/workflows/android.yml), select a successful run, and download the **Dumbbell-OS-Android** artifact. Extract the ZIP and open the APK on your Android device. Android may ask you to allow installation from that source. This is a debug-signed development build, not a Play Store release; debug signing keys can differ between CI builds, so updates may require reinstalling (which clears app-local history).
-
-### Build locally
-
-Install JDK 17, Gradle 8.9 and Android SDK platform 35/build-tools 35.0.0. Set ANDROID_HOME or local.properties, then run `gradle :app:assembleDebug` from the repository root. Output: `app/build/outputs/apk/debug/app-debug.apk`. Android Studio can also import the project with a local Gradle 8.9 distribution. The CI workflow uses a pinned Gradle version; a Gradle wrapper is not included.
-
-## Source layout
-
-- `index.html`: markup and ordered deferred script references.
-- `styles/app.css`: responsive styling.
-- `src/state.js`: shared state and DOM helpers.
-- `src/exercises.js`: pose data and exercise catalogue.
-- `src/weekly-plan.js`: weekly schedules and interval generation.
-- `src/storage.js`: dates and workout history.
-- `src/screens.js`: rendering and navigation.
-- `src/workout-engine.js`: session, timer and pause/resume.
-- `src/animations.js`: SVG renderer and animation loop.
-- `src/main.js`: event bindings and initialization.
-- `tests/workout.test.cjs`: Node smoke tests (`node --test tests/workout.test.cjs`).
-
-Ordered classic deferred scripts share state; no bundler required. Android packages all web assets and serves them via WebViewAssetLoader without internet permission. CI checks each asset against its source.
+[Your Move (YMove)](https://ymove.app/free-exercise-videos), [free video license and catalogue](https://github.com/ymove-app/exercise-api/blob/81c4c84c66ddbcf96731e74b14c55c267ab04cc3/free-videos/README.md). Permitted for app use; do not redistribute the clips as a standalone product/library. The clips show exercise technique, not necessarily the same dumbbell mass. Skip movements too heavy to control.
