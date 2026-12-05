@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bytesimplified.dumbbellos'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.bytesimplified.dumbbellos'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/workoutAssets'))
+}
+
+// Package the same source used by the browser app; no duplicate HTML to maintain.
+tasks.register('syncWorkoutAssets', Sync) {
+    from(rootProject.file('index.html'))
+    into(layout.buildDirectory.dir('generated/workoutAssets'))
+}
+tasks.named('preBuild').configure { dependsOn('syncWorkoutAssets') }
