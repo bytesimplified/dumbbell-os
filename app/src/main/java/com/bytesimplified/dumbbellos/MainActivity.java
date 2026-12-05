@@ -155,7 +155,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onPause() {
         if (webView != null) {
-            webView.evaluateJavascript("var v=document.getElementById('demo'); if(v) v.pause();", null);
+            webView.evaluateJavascript("var v=document.getElementById('demo'); if(v) v.pause(); if(typeof pauseTimer==='function') pauseTimer();", null);
             webView.onPause();
         }
         super.onPause();

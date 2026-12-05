@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="styles/app.css">
 <script defer src="src/exercises.js"></script>
 <script defer src="src/player.js"></script>
+<script defer src="src/timer.js"></script>
 <script defer src="src/main.js"></script>
 </head>
 <body><main>
@@ -15,10 +16,16 @@
 <span class="live" id="indicator">DEMO · LOOP</span>
 <div class="overlay" id="overlay" aria-live="polite"><strong id="message">Loading video…</strong><button id="retry" hidden>Retry / play</button><a id="source" target="_blank" rel="noopener" hidden>Open original video</a></div>
 </div>
-<div class="toolbar"><div><button id="play" aria-label="Pause or play demonstration">Ⅱ Pause</button> <button id="speed" aria-pressed="false">0.5× Slow</button> <button id="full" aria-label="Fullscreen demonstration">⛶</button></div><a class="credit" href="https://ymove.app/free-exercise-videos" target="_blank" rel="noopener">Exercise video by Your Move</a></div>
+<div class="toolbar"><div><button id="play" aria-label="Pause or play demonstration">Ⅱ Pause</button> <button id="speed" aria-pressed="false">0.5× Slow</button> <button id="full" aria-label="Fullscreen demonstration">⛶</button></div><a class="credit" href="#credits" >Video credits</a></div>
 <div class="detail"><div><h2 id="name">Goblet squat</h2><p class="target" id="muscles">Quads · Glutes</p></div><span class="load" id="load">1 × 7.5 kg</span></div>
-<div class="cues" id="cues"></div>
-<div class="section"><h3>Exercises</h3><span>Choose a movement</span></div><div class="list" id="list"></div>
+<p class="reference" id="reference" hidden></p><div class="cues" id="cues"></div>
+<section class="set-card" aria-label="Set timer">
+<div class="set-top"><div><small id="phase">READY · SET 1 / 2</small><strong id="clock" aria-live="off">00:30</strong></div><div class="set-info"><b id="reps">6–10 reps</b><span id="timing">30s work · 60s rest</span></div></div>
+<div class="set-track"><i id="set-progress"></i></div>
+<div class="set-actions"><button class="primary" id="timer-start">Start set</button><button id="timer-next">Finish set</button><button id="timer-reset" aria-label="Reset timer">↺</button></div>
+<div class="set-duration"><label>Work <select id="work-time"><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>60</option></select>s</label><label>Rest <select id="rest-time"><option>30</option><option>45</option><option>60</option><option>90</option></select>s</label><label>Sets <select id="set-count"><option>1</option><option>2</option><option>3</option></select></label></div>
+</section>
+<div class="section"><h3>Exercises</h3><span id="count"></span></div><div class="filters" id="filters" aria-label="Muscle group"></div><div class="list" id="list"></div>
 <p class="note">Use only a load you can control. Skip movements that are too heavy at 7.5 kg.</p>
-</main>
+<details id="credits"><summary>Video credits</summary><p>Original clips: Your Move (free for in-app use); Workout Free Videos (CC0); CDC (public domain); Taco Fleur, “Jumping jacks and burpees,” CC BY-SA 4.0 (Android version transcoded to MP4, muted). See repository README for source and license links. Hold/variation references are marked.</p></details></main>
 </body></html>

@@ -1,28 +1,12 @@
-# Dumbbell OS
+# Dumbbell OS v1.2
 
-Exercise-only video guide for two 7.5 kg dumbbells. Four studio-recorded demonstrations, autoplay, loop, half-speed and fullscreen. Minimal cues.
+Exercise video guide for two 7.5 kg dumbbells, with bodyweight options. 13 movements, 10 distinct video assets, Today and muscle-group filters, autoplay, slow motion, adjustable work/rest/set timers. Holds and variations using related clips are labeled as references. 7.5 kg may be too heavy for shoulder isolation; skip or practice unloaded.
 
-## Run
-
-Open index.html in a browser with internet for streaming. Android bundles the four videos at build time for offline playback; no internet permission is needed.
-
-## Android
-
-[APK builds](https://github.com/bytesimplified/dumbbell-os/actions/workflows/android.yml): download the successful run's Dumbbell-OS-Android artifact and extract the APK. Requires Android 7.0+. Debug signing keys can vary between builds.
-
-Local build: JDK 17, Gradle 8.9, Android SDK 35/build-tools 35.0.0, Bash, curl and Git. Run `gradle :app:assembleDebug`. The first build needs network to download dependencies and videos. The APK itself works offline.
-
-## Source
-
-- index.html — markup
-- styles/app.css — layout
-- src/exercises.js — catalogue
-- src/player.js — playback and fallback
-- src/main.js — list and controls
-- scripts/fetch-videos.sh — pinned, Git-blob-verified video downloads
-- app/ — Android shell with local MP4 range support
-- tests/player.test.cjs — frontend smoke tests
+## Build
+Browser: open index.html with internet for streaming. Android: JDK 17, Gradle 8.9, Android SDK 35, bash, curl, git, sha1sum and ffmpeg. Run gradle :app:assembleDebug. APK bundles clips for offline use. [CI builds](https://github.com/bytesimplified/dumbbell-os/actions/workflows/android.yml).
 
 ## Video credits
-
-[Your Move (YMove)](https://ymove.app/free-exercise-videos), [free video license and catalogue](https://github.com/ymove-app/exercise-api/blob/81c4c84c66ddbcf96731e74b14c55c267ab04cc3/free-videos/README.md). Permitted for app use; do not redistribute the clips as a standalone product/library. The clips show exercise technique, not necessarily the same dumbbell mass. Skip movements too heavy to control.
+- [Your Move free exercise videos](https://github.com/ymove-app/exercise-api/blob/81c4c84c66ddbcf96731e74b14c55c267ab04cc3/free-videos/README.md): 4 videos, permitted for app use, not standalone resale or redistribution.
+- [Workout Free Videos](https://github.com/namnq/workout-free-videos/tree/0e1efb1e514794582ff3d55122826f0aacc2c1d7): deep squat prying, dumbbell shrug, lying leg raise; CC0.
+- CDC, public domain: [bicep curls](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Bicep_Curls.webm), [push-ups](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm). Android copies transcoded to silent MP4.
+- Taco Fleur / Cavemantraining, [Jumping jacks and burpees](https://commons.wikimedia.org/wiki/File:Jumping_jacks_and_burpees.webm), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Android copy transcoded to silent MP4 and remains CC BY-SA 4.0. No endorsement implied.
