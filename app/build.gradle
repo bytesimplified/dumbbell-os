@@ -24,7 +24,13 @@ android {
 
 // Package the same source used by the browser app; no duplicate HTML to maintain.
 tasks.register('syncWorkoutAssets', Sync) {
-    from(rootProject.file('index.html'))
+    from(rootProject.projectDir) {
+        include 'index.html', 'styles/**', 'src/**'
+    }
     into(layout.buildDirectory.dir('generated/workoutAssets'))
 }
 tasks.named('preBuild').configure { dependsOn('syncWorkoutAssets') }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

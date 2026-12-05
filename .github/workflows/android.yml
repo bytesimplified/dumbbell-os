@@ -5,6 +5,9 @@ on:
     paths:
       - 'app/**'
       - 'index.html'
+      - 'src/**'
+      - 'styles/**'
+      - 'tests/**'
       - '*.gradle'
       - 'gradle.properties'
       - '.github/workflows/android.yml'
@@ -36,11 +39,19 @@ jobs:
           sdkmanager --version
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test browser app
+        run: node --test tests/workout.test.cjs
       - name: Build and lint
         run: gradle --no-daemon :app:assembleDebug :app:lintDebug
       - name: Verify bundled content and APK signature
         run: |
-          unzip -p app/build/outputs/apk/debug/app-debug.apk assets/index.html | cmp index.html -
+          set -euo pipefail
+          for file in index.html styles/*.css src/*.js; do
+            unzip -p app/build/outputs/apk/debug/app-debug.apk "assets/$file" | cmp "$file" -
+          done
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk Dumbbell-OS-debug.apk
       - uses: actions/upload-artifact@v4

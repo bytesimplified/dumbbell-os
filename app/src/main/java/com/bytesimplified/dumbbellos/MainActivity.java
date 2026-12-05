@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.os.Build;
 import android.graphics.Color;
 import android.graphics.Insets;
-import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.WebView;
@@ -13,12 +12,11 @@ import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
+import android.webkit.WebResourceResponse;
+import androidx.webkit.WebViewAssetLoader;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.io.InputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.io.ByteArrayInputStream;
+import java.util.Collections;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -49,32 +47,27 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setBlockNetworkLoads(true);
         webView.setWebChromeClient(new WebChromeClient());
+        final WebViewAssetLoader assets = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
         webView.setWebViewClient(new WebViewClient() {
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                WebResourceResponse response = assets.shouldInterceptRequest(request.getUrl());
+                if (response != null) return response;
+                return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
+                        Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return true; // all navigation is handled inside the bundled document
+                return true;
             }
         });
-        try (InputStream input = getAssets().open("index.html");
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int n;
-            while ((n = input.read(buffer)) != -1) output.write(buffer, 0, n);
-            String html = new String(output.toByteArray(), StandardCharsets.UTF_8);
-            // A stable HTTPS origin enables app-local DOM storage without internet access.
-            webView.loadDataWithBaseURL(LOCAL_ORIGIN, html, "text/html", "UTF-8", LOCAL_ORIGIN);
-        } catch (IOException e) {
-            root.removeAllViews();
-            TextView error = new TextView(this);
-            error.setText("Workout content is missing. Please reinstall Dumbbell OS.");
-            error.setTextColor(Color.WHITE);
-            error.setPadding(24,24,24,24);
-            root.addView(error);
-        }
+        // Preserve the stable origin used for app-local workout history.
+        webView.loadUrl(LOCAL_ORIGIN + "assets/index.html");
     }
 
     @Override protected void onPause() {
         if (webView != null) {
-            webView.evaluateJavascript("if(typeof session !== 'undefined' && session && !session.paused && typeof $ === 'function') { const button = $('pause'); if(button) button.click(); }", null);
+            webView.evaluateJavascript("if(typeof pauseActiveSession === 'function') pauseActiveSession();", null);
             webView.onPause();
         }
         super.onPause();
